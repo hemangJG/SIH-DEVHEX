@@ -71,11 +71,11 @@ The API will be available at `http://localhost:5000`
 **Frontend Form Data:**
 ```javascript
 const registrationData = {
-  email: "user@example.com",
-  password: "SecurePassword123",
-  firstName: "John",
-  lastName: "Doe",
-  phone: "1234567890",
+  email: "[user_email]",
+  password: "[secure_password]",
+  firstName: "[first_name]",
+  lastName: "[last_name]",
+  phone: "[phone_number]",
   role: "Alumni"
 };
 
@@ -99,8 +99,8 @@ const result = await response.json();
 
 ```javascript
 const loginData = {
-  email: "user@example.com",
-  password: "SecurePassword123"
+  email: "[user_email]",
+  password: "[user_password]"
 };
 
 const response = await fetch('http://localhost:5000/api/auth/login', {
@@ -120,18 +120,18 @@ localStorage.setItem('token', result.data.token);
 
 ```javascript
 const profileData = {
-  firstName: "Jane",
+  firstName: "[first_name]",
   profile: {
-    bio: "Software Engineer with 5 years experience",
-    graduationYear: 2019,
-    degree: "Bachelor of Computer Science",
+    bio: "[user_bio]",
+    graduationYear: 2020,
+    degree: "[degree_name]",
     currentJob: {
-      title: "Senior Developer",
-      company: "Tech Corp"
+      title: "[job_title]",
+      company: "[company_name]"
     },
     location: {
-      city: "Chandigarh",
-      country: "India"
+      city: "[city]",
+      country: "[country]"
     }
   }
 };
@@ -271,13 +271,39 @@ NODE_ENV=development
 # Database
 MONGODB_URI=mongodb://localhost:27017/alumni_management
 
-# JWT
-JWT_SECRET=your-secret-key
+# JWT - IMPORTANT: Generate secure random strings for production
+JWT_SECRET=generate_a_secure_random_string_at_least_32_characters_long
 JWT_EXPIRE=7d
 
 # CORS
 FRONTEND_URL=http://localhost:3000
 ```
+
+## 🔐 Security Setup
+
+### Important Security Notes
+
+⚠️ **Before deploying to production:**
+
+1. **Generate Strong JWT Secrets:**
+   ```bash
+   # Generate a secure JWT secret (32+ characters)
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+
+2. **Environment Variables:**
+   - Never commit `.env` files to version control
+   - Use different secrets for development and production
+   - Set `NODE_ENV=production` in production
+
+3. **Database Security:**
+   - Use MongoDB authentication in production
+   - Restrict database access to specific IPs
+   - Use connection string with credentials
+
+4. **CORS Configuration:**
+   - Set `FRONTEND_URL` to your actual frontend domain
+   - Never use `*` for CORS origins in production
 
 ## 📈 What's Working Now
 

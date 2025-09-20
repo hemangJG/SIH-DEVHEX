@@ -1,8 +1,9 @@
 # Frontend Environment Configuration
 # Copy this file to .env.local and update the values
+# SECURITY: Never commit .env.local to version control
 
 # Backend API URL
 NEXT_PUBLIC_API_URL=http://localhost:5000/api
 
 # For production, use your deployed backend URL
-# NEXT_PUBLIC_API_URL=https://your-backend-domain.com/api
+# NEXT_PUBLIC_API_URL=https://your-production-domain.com/api

@@ -51,6 +51,13 @@ Create a `.env.local` file with:
 NEXT_PUBLIC_API_URL=http://localhost:5000/api
 ```
 
+### Security Notes
+
+⚠️ **Important for production:**
+- Set `NEXT_PUBLIC_API_URL` to your actual backend API URL
+- Never expose sensitive backend URLs or credentials in frontend code
+- Use environment variables for all configuration
+
 ### Backend Integration
 
 The frontend is configured to work with the alumni management backend. Make sure your backend is running on the configured URL.
